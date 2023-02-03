@@ -21,14 +21,15 @@ viewBinding.recyclerView.adapter = object : BaseAdapter<ItemMainBinding, String>
             }
 
             override fun onBind(context: Context?, holder: ViewHolder<ItemMainBinding>?, item: String?, position: Int) {
-                holder?.binding?.let {
-                    it.tvItem.text = item
+                item?.let {
+                    holder?.binding?.run {
+                        //tvId.text = item.userId
+                    }
                 }
 
             }
         }
 ```
-**点击事件**
 ```kotlin
 adapter.setOnItemClickListener(object : OnItemClickListener<String> {
             override fun onItemClick(view: View?, item: String?, position: Int) {
@@ -38,6 +39,29 @@ adapter.setOnItemClickListener(object : OnItemClickListener<String> {
             override fun onItemLongClick(view: View?, item: String?, position: Int): Boolean {
                 TODO("Not yet implemented")
             }
+        })
+```
+class UserListAdapter(val context: Context?, val data: MutableList<UserBean>?) : BaseAdapter<ItemUserListBinding, UserBean>(context, data) {
+    override fun getViewBinding(viewType: Int, layoutInflater: LayoutInflater?, parent: ViewGroup?): ItemUserListBinding {
+        return ItemUserListBinding.inflate(layoutInflater!!, parent, false)
+    }
+
+    override fun onBind(context: Context?, holder: ViewHolder<ItemUserListBinding>?, item: UserBean?, position: Int) {
+        item?.let {
+            holder?.binding?.run {
+               
+            }
+        }
+
+    }
+}
+**点击事件**
+```kotlin
+adapter?.setOnItemClickListener(object : SimpleOnItemClickListener<UserBean>() {
+            override fun onItemClick(view: View?, item: UserBean?, position: Int) {
+
+            }
+
         })
 ```
 ### 2、多布局使用方法
