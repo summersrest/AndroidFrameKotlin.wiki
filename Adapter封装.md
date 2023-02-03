@@ -45,6 +45,7 @@ class UserListAdapter(val context: Context?, val data: MutableList<UserBean>?) :
 
     }
 }
+```
 **点击事件**
 ```kotlin
 adapter?.setOnItemClickListener(object : SimpleOnItemClickListener<UserBean>() {
