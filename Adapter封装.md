@@ -31,16 +31,6 @@ viewBinding.recyclerView.adapter = object : BaseAdapter<ItemMainBinding, String>
         }
 ```
 ```kotlin
-adapter.setOnItemClickListener(object : OnItemClickListener<String> {
-            override fun onItemClick(view: View?, item: String?, position: Int) {
-                TODO("Not yet implemented")
-            }
-
-            override fun onItemLongClick(view: View?, item: String?, position: Int): Boolean {
-                TODO("Not yet implemented")
-            }
-        })
-```
 class UserListAdapter(val context: Context?, val data: MutableList<UserBean>?) : BaseAdapter<ItemUserListBinding, UserBean>(context, data) {
     override fun getViewBinding(viewType: Int, layoutInflater: LayoutInflater?, parent: ViewGroup?): ItemUserListBinding {
         return ItemUserListBinding.inflate(layoutInflater!!, parent, false)
