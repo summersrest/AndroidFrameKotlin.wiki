@@ -7,33 +7,13 @@ ActivityUtils.startActivity(activity,  SecondActivity::class.java)
 ```kotlin
 ActivityUtils.startActivityAndFinish(activity,  SecondActivity::class.java)
 ```
-- 启动一个Activity并传递int类型数据
+- 启动一个Activity并传递数据
 ```kotlin
-ActivityUtils.startActivity(activity,  SecondActivity::class.java, int)
+ActivityUtils.startActivity(activity,  SecondActivity::class.java, vararg args: Any)
 ```
-- 启动一个Activity传递int类型数据并关闭Activity
+- 启动一个Activity传递数据并关闭Activity
 ```kotlin
-ActivityUtils.startActivityAndFinish(activity,  SecondActivity::class.java, int)
-```
-- 启动一个Activity并传递String类型数据
-```kotlin
-ActivityUtils.startActivity(activity, SecondActivity::class.java, String)
-```
-- 启动一个Activity传递String类型数据并关闭Activity
-```kotlin
-ActivityUtils.startActivityAndFinish(activity,  SecondActivity::class.java, String)
-```
-- 启动一个Activity并传递Serializable类型数据
-```kotlin
-ActivityUtils.startActivity(activity, SecondActivity::class.java, Serializable)
-```
-- 启动一个Activity传递Serializable类型数据并关闭Activity
-```kotlin
-ActivityUtils.startActivityAndFinish(activity,  SecondActivity::class.java, Serializable)
-```
-- 启动一个Activity并且获取返回数据
-```kotlin
-ActivityUtils.startActivityForResult(activity,  SecondActivity::class.java, requestCode)
+ActivityUtils.startActivityAndFinish(activity,  SecondActivity::class.java, vararg args: Any)
 ```
 - 启动一个Activity并且清空栈内所有Activity
 ```kotlin
