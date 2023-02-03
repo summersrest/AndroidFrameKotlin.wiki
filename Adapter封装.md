@@ -10,7 +10,7 @@ allprojects {
 ```
 ### 2、添加
 ```gradle
-implementation 'com.github.summersrest:SimpleAdapter:v1.0.2'
+implementation 'com.github.summersrest:SimpleAdapter:v1.0.9'
 ```
 ## 2. 使用
 ### 1、单布局使用
@@ -48,13 +48,22 @@ class UserListAdapter(val context: Context?, val data: MutableList<UserBean>?) :
 ```
 **点击事件**
 ```kotlin
-adapter?.setOnItemClickListener(object : SimpleOnItemClickListener<UserBean>() {
+adapter?.setOnItemClickListener { view, item, position -> 
+            
+        }
+```
+也可以添加长按事件
+```kotlin
+adapter?.setOnItemClickListener(object : OnItemClickListener<UserBean>{
             override fun onItemClick(view: View?, item: UserBean?, position: Int) {
-
             }
 
+            override fun onItemLongClick(view: View?, item: UserBean?, position: Int): Boolean {
+                return super.onItemLongClick(view, item, position)
+            }
         })
 ```
+
 ### 2、多布局使用方法
 ```kotlin
 val multipleAdapter: MultipleAdapter<ItemBean> = MultipleAdapter(context, datas)
